@@ -1,36 +1,71 @@
-# Rikk Péter – kétnyelvű önéletrajz
+**HU** / [EN](README.en.md) · [Online önéletrajz](https://azapeti.github.io/cv/?lang=hu)
 
-[Magyar önéletrajz](https://azapeti.github.io/cv/?lang=hu) · [English CV](https://azapeti.github.io/cv/?lang=en)
+# Rikk Péter
 
-A szöveget csak a `cv.hu.md` és a `cv.en.md` fájlban szerkeszd, UTF-8 kódolással. A két változatot külön kell frissíteni. Az első `#` címsor a név, a további `#` címsorok a fő szakaszok, a `##` címsorok az alcímek. Új félkövér címke például: `**Nyelvek:** magyar, angol`.
+Adatelemzés, Python-fejlesztés és folyamatautomatizálás
 
-## Helyi előnézet
 
-A projekt gyökerében, telepített [uv](https://docs.astral.sh/uv/getting-started/installation/) mellett:
 
-```sh
-uv sync --locked
-uv run --locked python build.py
-uv run --locked python -m http.server 8765 --bind 127.0.0.1 --directory dist
-```
+Adatelemzés | Python | SQL | Bash | Gépi tanulás | Vizualizáció
 
-Nyisd meg a [magyar](http://127.0.0.1:8765/?lang=hu) vagy az [angol](http://127.0.0.1:8765/?lang=en) nézetet. Szerkesztés után másik terminálban futtasd újra a második parancsot, majd frissítsd az oldalt. Leállítás: `Ctrl+C`. A `dist/` generált kimenet, nem kell szerkeszteni vagy commitolni.
+- **Telefon:&#x20;**+36 30 297 9863
+- **Email:&#x20;**[peter.rikk@gmail.com](mailto:peter.rikk@gmail.com)
+- **LinkedIn:&#x20;**[https://www.linkedin.com/in/peter-rikk-data/](https://www.linkedin.com/in/peter-rikk-data/)    **GitHub:&#x20;**[github.com/azapeti](https://github.com/azapeti)
 
-JavaScript nélkül a magyar CV látható. A kiválasztott nyelv a címsorban lévő URL-lel megosztható. A betűméretet, a betűtípust (Serif / Sans) és a témát (Világos / Sötét) a böngésző helyben megjegyzi, ha engedélyezett a helyi tárolás.
+A növényvédelmi kutatástól a gombatermesztésen át vezetett az utam az adatokig. Ma Python, SQL és Linux segítségével üzleti adatokat dolgozom fel, dashboardokat építek, és kiváltom a monoton kézi munkát. Olyan helyet keresek, ahol éles projekteken dolgozhatok és sokat tanulhatok.
 
-A PDF a kiválasztott nyelvet és betűtípust használja, mindig fehér háttérrel. Nyomtatásnál válaszd az A4-es lapméretet, 100%-os méretarányt, és kapcsold ki a böngésző fejlécét és láblécét.
+# KIEMELT PROJEKTEK
 
-## GitHub Pages
+## Café Csiga – forgalmi dashboard   [GitHub](https://github.com/azapeti/cafecsiga_dashboard)
 
-**Közzététel előtt ellenőrizd a telefonszámot és az e-mail-címet: mindkettő nyilvános lesz.** Nyilvános tárolóban már a forrás feltöltésével is olvashatóvá válnak.
+- Python, SQLite, JSON és webes felület: forgalmi adatok összesítése, fizetésszám és kosárérték elemzése, interaktív vizualizáció és mobilbarát megjelenítés.
 
-A `main` ágon vannak a források. A **Settings → Pages → Build and deployment → Source** beállítása határozza meg, hogyan frissül az oldal:
+## Café Csiga – munkaidő-nyilvántartó webalkalmazás
 
-- **Deploy from a branch** (`gh-pages`, `/`): a `main` frissítése önmagában nem publikál. A helyi build után másold a `dist/` tartalmát a `gh-pages` ág gyökerébe, őrizd meg a `.nojekyll` fájlt, majd commitold és töltsd fel ezt az ágat is.
-- **GitHub Actions**: ha a `.github/workflows/pages.yml` már fent van a `main` ágon, válaszd ezt a módot. Indítsd el az **Actions → GitHub Pages → Run workflow** műveletet a `main` ágon. Ezután a `main` ágra feltöltött változásokból automatikusan újraépül és megjelenik az oldal.
+- Mobilbarát PWA a munkakezdés és munkavégzés befejezésének rögzítésére; Linux alapú üzemeltetési környezet, Cloudflare Tunnel.
 
-[GitHub Pages: egyéni munkafolyamatok](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
+## Google Analytics adatgyűjtés automatizálása   [GitHub](https://github.com/azapeti/bigquery-python-bash-automation)
 
-## Betűtípus
+- BigQuery-lekérdezések, Python és Bash szkriptek, TSV-exportok feldolgozása és deduplikálása, ütemezett adatgyűjtés cron segítségével.
 
-A Computer Modern Unicode **CMU Serif** és **CMU Sans Serif** négy-négy metszete (normál, félkövér, dőlt, félkövér dőlt) helyben található. A [forrás WOFF-fájljait](https://github.com/aaaakshat/cm-web-fonts/tree/333f55ec19733c28cdc43567ecf72eafd6b0af61/font) a fontTools tömörítette WOFF2 formátumba, karakterkészlet-szűkítés nélkül. Mind a nyolc tartalmazza a magyar ékezetes betűket, köztük az Ő, ő, Ű és ű karaktereket. [SIL Open Font License 1.1](assets/fonts/LICENSE).
+## Gépi tanulási projektek
+
+- Munkavállalói lemorzsolódás előrejelzése döntési fákkal, random forest és XGBoost modellekkel; gyógyszerkategóriák többosztályos klasszifikációja demográfiai és klinikai adatok alapján.
+
+# SZAKMAI TAPASZTALAT
+
+## Bathó Miklós asztalosműhely
+
+**Operatív vezető** (2026. június–december)
+
+- Operatív feladatok koordinálása, ügyfélkapcsolati és üzleti folyamatok támogatása.
+
+## Shrooly Services Kft.
+
+**Cultivation specialist** (2023 – 2025. augusztus)
+
+- Termesztési kísérletek, mérési adatok gyűjtése és elemzése, technológiai fejlesztés és minőségbiztosítás. Üzleti és operatív döntéstámogatás GA4, Meta, Shopify és Typeform adatok elemzésével.
+
+## Gombatermesztés
+
+**Egyéni vállalkozó** (2020–2023)
+
+- Shiitake termesztése; a termelési folyamat és az értékesítés önálló szervezése.
+
+## MTA Növényvédelmi Intézet
+
+**Doktorandusz, fokozatszerzés nélkül** (2018–2020)
+
+- Növényvédelmi kutatás, mikrobiális és növényi vegyületek vizsgálata.
+
+# TANULMÁNYOK ÉS KÉPZÉSEK
+
+- **DataTalks.Club – Machine Learning Zoomcamp (2025)**: ML, Flask, Docker
+- **Data36 – Junior Data Scientist Academy (2024)**: Python, SQL, Bash, vizualizáció
+- **Budapesti Corvinus Egyetem és Szent István Egyetem** – kertészmérnök BSc és MSc (2011–2017)
+
+# EGYÉB ISMERETEK
+
+- **Technológiák:&#x20;**&#x50;ython (pandas, NumPy, scikit-learn), SQL (PostgreSQL, SQLite), Bash, Git, Linux, Docker, Matplotlib, HTML/CSS/JavaScript, MS Office.
+- **Nyelvek:&#x20;**&#x6D;agyar: anyanyelv; angol: B2 (társalgási szint).
+- **Jogosítvány:&#x20;**&#x42; kategória.
