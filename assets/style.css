@@ -74,7 +74,7 @@ main {
   box-sizing: border-box;
   max-width: 61rem;
   margin: 0 auto;
-  padding: clamp(2.5rem, 5.5vw, 5rem) min(6vw, 3.75rem) 5rem;
+  padding: clamp(1rem, 2.5vw, 2rem) min(6vw, 3.75rem) 5rem;
 }
 
 article {
@@ -127,16 +127,27 @@ a:hover, a:focus-visible { text-decoration-thickness: .11em; }
   outline-offset: 3px;
 }
 
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+.pdf {
+  min-width: 44px;
+  line-height: 44px;
+  text-align: center;
+  white-space: nowrap;
+}
+html[lang='hu'] .pdf[hreflang='en'],
+html[lang='en'] .pdf[hreflang='hu'] { display: none; }
+
 .controls, .controls > div {
   display: flex;
   align-items: center;
   justify-content: flex-end;
 }
-.controls {
-  float: right;
-  margin-block: .2rem .25rem;
-  color: var(--rule);
-}
+.controls { color: var(--rule); }
 .controls > div + div::before {
   content: '';
   height: 1.2rem;
@@ -203,16 +214,16 @@ button:hover { text-decoration-line: underline; }
   li strong + a + strong::before { content: ''; display: block; }
 }
 
-@media screen and (max-width: 62rem) {
-  main { padding-top: 1rem; }
-  .controls { float: none; justify-content: space-between; margin-bottom: .8rem; }
-  .controls > div + div::before { display: none; }
+@media screen and (max-width: 46rem) {
+  header { display: grid; grid-template-columns: auto 1fr auto; margin-bottom: .8rem; }
+  .controls { display: contents; }
+  .controls > div + div::before, .pdf span { display: none; }
+  .controls > div:nth-child(odd) { justify-content: flex-start; }
+  .pdf { grid-area: 1 / 2 / 3 / 3; justify-self: center; }
 }
 
 @media screen and (max-width: 39rem) {
   main { padding: .6rem clamp(1rem, 5vw, 2rem) 2.5rem; }
-  .controls { display: grid; grid-template-columns: auto auto; }
-  .controls > div:nth-child(odd) { justify-content: flex-start; }
   h1 { font-size: 2.1em; }
   h1 + p { font-size: 1.14em; }
   h2 { font-size: 1.1em; letter-spacing: .035em; }
@@ -230,8 +241,13 @@ button:hover { text-decoration-line: underline; }
   :root, main { background: white; color: black; }
   body { min-height: 0; }
   main { padding: 0; max-width: none; }
-  .controls { display: none; }
-  article { font-size: 12.5pt; line-height: 1.5; }
+  header { display: none; }
+  article {
+    font-size: 12.5pt;
+    line-height: 1.5;
+    font-variant-ligatures: none;
+    text-wrap: pretty;
+  }
   ul + h3 { margin-top: 1.25em; }
   h2:nth-of-type(2) { break-before: page; margin-top: 0; }
   h1, h2, h3, h3 + p { break-after: avoid; }

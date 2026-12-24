@@ -1,4 +1,4 @@
-[HU](README.md) / **EN** · [Online CV](https://azapeti.github.io/cv/?lang=en)
+[HU](README.md) / **EN** · [Online CV](https://azapeti.github.io/cv/?lang=en) · [PDF](https://azapeti.github.io/cv/Peter_Rikk_CV_EN.pdf)
 
 # Péter Rikk
 

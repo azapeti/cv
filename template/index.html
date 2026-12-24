@@ -9,26 +9,30 @@
 </head>
 <body>
   <main>
-    <div class="controls" hidden>
-      <div role="group" id="language">
-        <button type="button" value="hu">HU</button>
-        <span aria-hidden="true">/</span>
-        <button type="button" value="en">EN</button>
+    <header>
+      <div class="controls" hidden>
+        <div role="group" id="language">
+          <button type="button" value="hu">HU</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" value="en">EN</button>
+        </div>
+        <div role="group" id="size">
+          <button type="button" value="small">A–</button>
+          <button type="button" value="normal">A</button>
+          <button type="button" value="large">A+</button>
+        </div>
+        <div role="group" id="font">
+          <button type="button" value="serif">Serif</button>
+          <button type="button" value="sans">Sans</button>
+        </div>
+        <div role="group" id="theme">
+          <button type="button" value="light"></button>
+          <button type="button" value="dark"></button>
+        </div>
       </div>
-      <div role="group" id="size">
-        <button type="button" value="small">A–</button>
-        <button type="button" value="normal">A</button>
-        <button type="button" value="large">A+</button>
-      </div>
-      <div role="group" id="font">
-        <button type="button" value="serif">Serif</button>
-        <button type="button" value="sans">Sans</button>
-      </div>
-      <div role="group" id="theme">
-        <button type="button" value="light"></button>
-        <button type="button" value="dark"></button>
-      </div>
-    </div>
+      <a class="pdf" href="$pdf_hu" hreflang="hu" download aria-label="PDF letöltése">PDF<span> letöltése</span></a>
+      <a class="pdf" href="$pdf_en" hreflang="en" download aria-label="Download PDF"><span>Download </span>PDF</a>
+    </header>
     <article lang="hu">
 $hu    </article>
     <article lang="en" hidden>

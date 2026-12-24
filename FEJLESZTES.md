@@ -8,9 +8,12 @@ A projekt gyökerében, telepített [uv](https://docs.astral.sh/uv/getting-start
 
 ```sh
 uv sync --locked
+uv run --locked playwright install --only-shell chromium
 uv run --locked python build.py
 uv run --locked python -m http.server 8765 --bind 127.0.0.1 --directory dist
 ```
+
+A Playwright böngészőjét csak az első build előtt és Playwright-frissítéskor kell telepíteni. Ha Linuxon hiányoznak a rendszerkönyvtárak, a telepítőnek add meg a `--with-deps` kapcsolót is.
 
 Nyisd meg a [magyar](http://127.0.0.1:8765/?lang=hu) vagy az [angol](http://127.0.0.1:8765/?lang=en) nézetet. Szerkesztés után másik terminálban futtasd újra a második parancsot, majd frissítsd az oldalt. Leállítás: `Ctrl+C`. A `dist/` generált kimenet, nem kell szerkeszteni vagy a `main` ágra commitolni.
 
@@ -29,7 +32,12 @@ A GitHub webes szerkesztőjében végzett közvetlen forrásmódosítás önmag�
 
 JavaScript nélkül a magyar CV látható. A kiválasztott nyelv a címsorban lévő URL-lel megosztható. A betűméretet, a betűtípust (Serif / Sans) és a témát (Világos / Sötét) a böngésző helyben megjegyzi, ha engedélyezett a helyi tárolás.
 
-A PDF a kiválasztott nyelvet és betűtípust használja, mindig fehér háttérrel. Nyomtatásnál válaszd az A4-es lapméretet, 100%-os méretarányt, és kapcsold ki a böngésző fejlécét és láblécét.
+A build mindkét nyelvhez külön, szöveges A4-es PDF-et készít a nyomtatási stíluslapból, fehér háttérrel és CMU Serif betűkkel. A weboldal PDF-linkje az aktuális nyelvnek megfelelő fájlt tölti le, a képernyő beállításaitól függetlenül. Külön munkafolyamatban csatolmányként ezekről a címekről tölthető le a legutóbb publikált változat:
+
+- HU: https://azapeti.github.io/cv/Rikk_Peter_CV_HU.pdf
+- EN: https://azapeti.github.io/cv/Peter_Rikk_CV_EN.pdf
+
+A böngésző saját nyomtatási parancsa a kiválasztott betűtípust használja. Válaszd az A4-es lapméretet, 100%-os méretarányt, és kapcsold ki a böngésző fejlécét és láblécét.
 
 ## GitHub Pages
 

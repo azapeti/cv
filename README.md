@@ -1,4 +1,4 @@
-**HU** / [EN](README.en.md) · [Online önéletrajz](https://azapeti.github.io/cv/?lang=hu)
+**HU** / [EN](README.en.md) · [Online önéletrajz](https://azapeti.github.io/cv/?lang=hu) · [PDF](https://azapeti.github.io/cv/Rikk_Peter_CV_HU.pdf)
 
 # Rikk Péter
 
