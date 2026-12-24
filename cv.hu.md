@@ -10,7 +10,7 @@ Adatelemzés | Python | SQL | Bash | Gépi tanulás | Vizualizáció
 - **Email:&#x20;**[peter.rikk@gmail.com](mailto:peter.rikk@gmail.com)
 - **LinkedIn:&#x20;**[https://www.linkedin.com/in/peter-rikk-data/](https://www.linkedin.com/in/peter-rikk-data/)    **GitHub:&#x20;**[github.com/azapeti](https://github.com/azapeti)
 
-A növényvédelmi kutatástól a gombatermesztésen át vezetett az utam az adatokig. Ma Python, SQL és Linux segítségével üzleti adatokat dolgozom fel, dashboardokat építek, és kiváltom a monoton kézi munkát. Olyan helyet keresek, ahol éles projekteken dolgozhatok és sokat tanulhatok..
+A növényvédelmi kutatástól a gombatermesztésen át vezetett az utam az adatokig. Ma Python, SQL és Linux segítségével üzleti adatokat dolgozom fel, dashboardokat építek, és kiváltom a monoton kézi munkát. Olyan helyet keresek, ahol éles projekteken dolgozhatok és sokat tanulhatok.
 
 # KIEMELT PROJEKTEK
 
@@ -40,7 +40,7 @@ A növényvédelmi kutatástól a gombatermesztésen át vezetett az utam az ada
 
 ## Shrooly Services Kft.
 
-**Termesztési specialista** (2023 – 2025. augusztus)
+**Cultivation specialist** (2023 – 2025. augusztus)
 
 - Termesztési kísérletek, mérési adatok gyűjtése és elemzése, technológiai fejlesztés és minőségbiztosítás. Üzleti és operatív döntéstámogatás GA4, Meta, Shopify és Typeform adatok elemzésével.
 
