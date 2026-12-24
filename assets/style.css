@@ -1,0 +1,240 @@
+@font-face {
+  font-family: 'CMU Serif';
+  src: url('fonts/cmunrm.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'CMU Serif';
+  src: url('fonts/cmunbx.woff2') format('woff2');
+  font-weight: bold;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'CMU Serif';
+  src: url('fonts/cmunti.woff2') format('woff2');
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'CMU Serif';
+  src: url('fonts/cmunbi.woff2') format('woff2');
+  font-style: italic;
+  font-weight: bold;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'CMU Sans Serif';
+  src: url('fonts/cmunss.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'CMU Sans Serif';
+  src: url('fonts/cmunsx.woff2') format('woff2');
+  font-weight: bold;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'CMU Sans Serif';
+  src: url('fonts/cmunsi.woff2') format('woff2');
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'CMU Sans Serif';
+  src: url('fonts/cmunso.woff2') format('woff2');
+  font-style: italic;
+  font-weight: bold;
+  font-display: swap;
+}
+
+:root {
+  --serif: 'CMU Serif', 'Times New Roman', serif;
+  --sans: 'CMU Sans Serif', Arial, sans-serif;
+  --ink: #20201e;
+  --blue: #1b3853;
+  --rule: #aaa9a1;
+  --text-size: clamp(1.15rem, 1.05rem + .46vw, 1.36rem);
+  --scale: 1;
+  background: #ece9df;
+  color: var(--ink);
+  font-family: var(--serif);
+}
+
+:root[data-font='sans'], #font [value='sans'] { font-family: var(--sans); }
+#font [value='serif'] { font-family: var(--serif); }
+
+:root[data-size='small'] { --scale: .9; }
+:root[data-size='large'] { --scale: 1.14; }
+
+body { margin: 0; min-height: 100vh; }
+[hidden] { display: none !important; }
+
+main {
+  box-sizing: border-box;
+  max-width: 61rem;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 5.5vw, 5rem) min(6vw, 3.75rem) 5rem;
+}
+
+article {
+  font-size: calc(var(--text-size) * var(--scale));
+  line-height: 1.48;
+  overflow-wrap: anywhere;
+}
+
+h1, h2, h3, p, ul { margin: 0; }
+h1, h2, h3 { line-height: 1.2; text-wrap: pretty; }
+h1 { font-size: 2.42em; }
+h1 + p {
+  margin-top: .15em;
+  font-size: 1.22em;
+  font-style: italic;
+  line-height: 1.3;
+}
+h1 + p + p { margin-top: .48em; text-wrap: balance; }
+h1 + p + p + ul {
+  margin-block: .85em 1em;
+  container-type: inline-size;
+  font-size: .93em;
+}
+
+h2 {
+  margin: 1.45em 0 .68em;
+  padding-bottom: .28em;
+  font-size: 1.19em;
+  letter-spacing: .055em;
+  border-bottom: 1px solid var(--rule);
+}
+h3 { font-size: 1.1em; }
+ul + h3 { margin-top: .95em; }
+h3 + p { margin-top: .12em; }
+ul { padding-left: 1.28em; }
+h3 + ul, h3 + p + ul { margin-top: .22em; }
+h2 + ul li + li { margin-top: .32em; }
+li { padding-left: .1em; }
+li::marker { font-size: .85em; }
+
+a {
+  color: var(--blue);
+  text-decoration-thickness: .055em;
+  text-underline-offset: .15em;
+}
+h3 a { font-size: .88em; font-weight: normal; }
+a:hover, a:focus-visible { text-decoration-thickness: .11em; }
+:is(a, button):focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.controls, .controls > div {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+.controls {
+  float: right;
+  margin-block: .2rem .25rem;
+  color: var(--rule);
+}
+.controls > div + div::before {
+  content: '';
+  height: 1.2rem;
+  border-left: 1px solid var(--rule);
+  margin-inline: .5rem;
+}
+#font button { min-width: 3rem; }
+#theme button { min-width: 3.75rem; }
+button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: .25rem;
+  border: 0;
+  background: transparent;
+  color: var(--blue);
+  font: inherit;
+  cursor: pointer;
+  text-underline-offset: .25em;
+}
+button[aria-pressed='true'] {
+  font-weight: bold;
+  text-decoration: underline .1em;
+}
+button:hover { text-decoration-line: underline; }
+#size button:first-child { font-size: .9rem; }
+#size button:last-child { font-size: 1.15rem; }
+
+@media screen {
+  /* Keep the grain at print scale while the light spans the whole page. */
+  body {
+    background: url('daylight.png') center / 100% 100% no-repeat,
+                url('paper.png') center top repeat;
+    background-blend-mode: multiply;
+  }
+  main { mix-blend-mode: multiply; }
+  article, button {
+    -webkit-text-stroke: .016em;
+    text-shadow: 0 0 .025em rgb(25 22 17 / 17%);
+  }
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --ink: #eeeae0;
+    --blue: #abcfee;
+    --rule: #777772;
+    background: #222321;
+  }
+  [data-theme='dark'] body { background-color: #262725; }
+  [data-theme='dark'] main { mix-blend-mode: normal; }
+  [data-theme='dark'] :is(article, button),
+  [data-font='sans'] :is(article, button) {
+    -webkit-text-stroke: 0;
+    text-shadow: none;
+  }
+  p, li { text-wrap: pretty; }
+  h1 + p, h1 + p + p { text-wrap: balance; }
+  h1 + p + p + ul { line-height: 1.55; }
+}
+
+@media screen and (min-resolution: 1.5dppx) {
+  body { background-size: 100% 100%, 560px auto; }
+}
+
+@container (max-width: 41em) {
+  li strong + a + strong::before { content: ''; display: block; }
+}
+
+@media screen and (max-width: 62rem) {
+  main { padding-top: 1rem; }
+  .controls { float: none; justify-content: space-between; margin-bottom: .8rem; }
+  .controls > div + div::before { display: none; }
+}
+
+@media screen and (max-width: 39rem) {
+  main { padding: .6rem clamp(1rem, 5vw, 2rem) 2.5rem; }
+  .controls { display: grid; grid-template-columns: auto auto; }
+  .controls > div:nth-child(odd) { justify-content: flex-start; }
+  h1 { font-size: 2.1em; }
+  h1 + p { font-size: 1.14em; }
+  h2 { font-size: 1.1em; letter-spacing: .035em; }
+  h3 { line-height: 1.3; }
+  ul { padding-left: 1em; }
+  li { padding-left: 0; }
+  li + li { margin-top: .2em; }
+  p, li { hyphens: auto; hyphenate-limit-chars: 10 4 4; }
+  a { hyphens: none; }
+}
+
+@page { size: A4; margin: 18mm 19mm; }
+
+@media print {
+  :root, main { background: white; color: black; }
+  body { min-height: 0; }
+  main { padding: 0; max-width: none; }
+  .controls { display: none; }
+  article { font-size: 12.5pt; line-height: 1.5; }
+  ul + h3 { margin-top: 1.25em; }
+  h2:nth-of-type(2) { break-before: page; margin-top: 0; }
+  h1, h2, h3, h3 + p { break-after: avoid; }
+  h1, h2, h3, li, p { break-inside: avoid; }
+  a { color: inherit; }
+}
