@@ -24,9 +24,10 @@ A PDF a kiválasztott nyelvet és betűtípust használja, mindig fehér hátté
 
 **Közzététel előtt ellenőrizd a telefonszámot és az e-mail-címet: mindkettő nyilvános lesz.** Nyilvános tárolóban már a forrás feltöltésével is olvashatóvá válnak.
 
-1. A jóváhagyott tárolóban állítsd be a publikálásra szánt ágat alapértelmezettként. A **Settings → Pages → Build and deployment → Source** mezőben válaszd a **GitHub Actions** lehetőséget.
-2. A `.github/workflows/pages.yml` az alapértelmezett ágra küldött változásokból újraépíti az oldalt, és csak a `dist/` tartalmát telepíti. Kézi indítás ugyanerről az ágról: **Actions → GitHub Pages → Run workflow**.
-3. A sikeres telepítésnél jelzett URL végére írd a `?lang=hu` vagy a `?lang=en` paramétert. Később elég a két Markdown-fájl módosítását commitolni és feltölteni.
+A `main` ágon vannak a források. A **Settings → Pages → Build and deployment → Source** beállítása határozza meg, hogyan frissül az oldal:
+
+- **Deploy from a branch** (`gh-pages`, `/`): a `main` frissítése önmagában nem publikál. A helyi build után másold a `dist/` tartalmát a `gh-pages` ág gyökerébe, őrizd meg a `.nojekyll` fájlt, majd commitold és töltsd fel ezt az ágat is.
+- **GitHub Actions**: ha a `.github/workflows/pages.yml` már fent van a `main` ágon, válaszd ezt a módot. Indítsd el az **Actions → GitHub Pages → Run workflow** műveletet a `main` ágon. Ezután a `main` ágra feltöltött változásokból automatikusan újraépül és megjelenik az oldal.
 
 [GitHub Pages: egyéni munkafolyamatok](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
 
