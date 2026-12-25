@@ -15,7 +15,7 @@ uv run --locked python -m http.server 8765 --bind 127.0.0.1 --directory dist
 
 A Playwright böngészőjét csak az első build előtt és Playwright-frissítéskor kell telepíteni. Ha Linuxon hiányoznak a rendszerkönyvtárak, a telepítőnek add meg a `--with-deps` kapcsolót is.
 
-Nyisd meg a [magyar](http://127.0.0.1:8765/?lang=hu) vagy az [angol](http://127.0.0.1:8765/?lang=en) nézetet. Szerkesztés után másik terminálban futtasd újra a második parancsot, majd frissítsd az oldalt. Leállítás: `Ctrl+C`. A `dist/` generált kimenet, nem kell szerkeszteni vagy a `main` ágra commitolni.
+Nyisd meg a [magyar](http://127.0.0.1:8765/?lang=hu) vagy az [angol](http://127.0.0.1:8765/?lang=en) nézetet. Szerkesztés után másik terminálban futtasd újra az `uv run --locked python build.py` parancsot, majd frissítsd az oldalt. Leállítás: `Ctrl+C`. A `dist/` generált kimenet, nem kell szerkeszteni vagy a `main` ágra commitolni.
 
 ## Önéletrajz a GitHub README-ben
 
@@ -30,7 +30,7 @@ A GitHub webes szerkesztőjében végzett közvetlen forrásmódosítás önmag�
 
 ## Webes megjelenés és nyomtatás
 
-JavaScript nélkül a magyar CV látható. A kiválasztott nyelv a címsorban lévő URL-lel megosztható. A betűméretet, a betűtípust (Serif / Sans) és a témát (Világos / Sötét) a böngésző helyben megjegyzi, ha engedélyezett a helyi tárolás.
+A felső sáv görgetéskor is elérhető. Mobilon az **Aa** gomb nyitja a betűméret és a betűtípus beállításait. A hold és a nap gombjával válthatsz sötét és világos mód között. JavaScript nélkül a magyar CV látható. A kiválasztott nyelv a címsorban lévő URL-lel megosztható. A betűméretet, a betűtípust (Serif / Sans) és a témát (Világos / Sötét) a böngésző helyben megjegyzi, ha engedélyezett a helyi tárolás.
 
 A build mindkét nyelvhez külön, szöveges A4-es PDF-et készít a nyomtatási stíluslapból, fehér háttérrel és CMU Serif betűkkel. A weboldal PDF-linkje az aktuális nyelvnek megfelelő fájlt tölti le, a képernyő beállításaitól függetlenül. Külön munkafolyamatban csatolmányként ezekről a címekről tölthető le a legutóbb publikált változat:
 
@@ -41,7 +41,7 @@ A böngésző saját nyomtatási parancsa a kiválasztott betűtípust használj
 
 ## GitHub Pages
 
-**Közzététel előtt ellenőrizd a telefonszámot és az e-mail-címet: mindkettő nyilvános lesz.** Nyilvános tárolóban már a forrás feltöltésével is olvashatóvá válnak.
+**A telefonszám, az e-mail-cím és a kivágott portré nyilvános.** A weboldal, a PDF-ek és a README-k az `assets/portrait.jpg` fájlt használják. A teljes `kep.jpg` csoportkép a projekt gyökerében maradjon, ne az `assets/` mappában. Nyilvános tárolóban már a forrás feltöltésével is olvashatóvá válnak.
 
 A `main` ágon vannak a források. A **Settings → Pages → Build and deployment → Source** beállítása határozza meg, hogyan frissül az oldal:
 

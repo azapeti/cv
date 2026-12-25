@@ -1,5 +1,7 @@
 [HU](README.md) / **EN** · [Online CV](https://azapeti.github.io/cv/?lang=en) · [PDF](https://azapeti.github.io/cv/Peter_Rikk_CV_EN.pdf)
 
+<img align="right" src="assets/portrait.jpg" width="112" height="140" alt="">
+
 # Péter Rikk
 
 Data analysis, Python development and process automation

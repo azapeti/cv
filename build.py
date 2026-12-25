@@ -64,8 +64,11 @@ def main() -> None:
     site = "https://azapeti.github.io/cv/"
     hu_nav = f"**HU** / [EN](README.en.md) · [Online önéletrajz]({site}?lang=hu) · [PDF]({site}{PDF['hu']})"
     en_nav = f"[HU](README.md) / **EN** · [Online CV]({site}?lang=en) · [PDF]({site}{PDF['en']})"
-    (ROOT / "README.md").write_text(f"{hu_nav}\n\n{hu_md}", encoding="utf-8", newline="\n")
-    (ROOT / "README.en.md").write_text(f"{en_nav}\n\n{en_md}", encoding="utf-8", newline="\n")
+    portrait = '<img align="right" src="assets/portrait.jpg" width="112" height="140" alt="">'
+    for filename, nav, source in (("README.md", hu_nav, hu_md), ("README.en.md", en_nav, en_md)):
+        (ROOT / filename).write_text(
+            f"{nav}\n\n{portrait}\n\n{source}", encoding="utf-8", newline="\n"
+        )
 
 
 if __name__ == "__main__":

@@ -8,31 +8,61 @@
   <script defer src="assets/app.js"></script>
 </head>
 <body>
-  <main>
-    <header>
-      <div class="controls" hidden>
-        <div role="group" id="language">
-          <button type="button" value="hu">HU</button>
-          <span aria-hidden="true">/</span>
-          <button type="button" value="en">EN</button>
-        </div>
-        <div role="group" id="size">
-          <button type="button" value="small">A–</button>
-          <button type="button" value="normal">A</button>
-          <button type="button" value="large">A+</button>
-        </div>
-        <div role="group" id="font">
-          <button type="button" value="serif">Serif</button>
-          <button type="button" value="sans">Sans</button>
-        </div>
-        <div role="group" id="theme">
-          <button type="button" value="light"></button>
-          <button type="button" value="dark"></button>
+  <header>
+    <div class="controls" hidden>
+      <div role="group" id="language">
+        <button type="button" value="hu">HU</button>
+        <button type="button" value="en">EN</button>
+      </div>
+      <div class="typography">
+        <button type="button" id="appearance" aria-expanded="false" aria-controls="settings">
+          Aa<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div id="settings">
+          <div class="settings-title">
+            <strong></strong>
+            <button type="button" id="close">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+            </button>
+          </div>
+          <div class="option">
+            <span id="size-label"></span>
+            <div role="group" id="size" aria-labelledby="size-label">
+              <button type="button" value="small">A−</button>
+              <button type="button" value="normal">A</button>
+              <button type="button" value="large">A+</button>
+            </div>
+          </div>
+          <div class="option">
+            <span id="font-label"></span>
+            <div role="group" id="font" aria-labelledby="font-label">
+              <button type="button" value="serif">Serif</button>
+              <button type="button" value="sans">Sans</button>
+            </div>
+          </div>
         </div>
       </div>
-      <a class="pdf" href="$pdf_hu" hreflang="hu" download aria-label="PDF letöltése">PDF<span> letöltése</span></a>
-      <a class="pdf" href="$pdf_en" hreflang="en" download aria-label="Download PDF"><span>Download </span>PDF</a>
-    </header>
+      <div class="theme">
+        <button type="button" id="theme">
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.7 14.2A9.1 9.1 0 0 1 9.8 3.3a9 9 0 1 0 10.9 10.9Z"/>
+          </svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <a class="pdf" href="$pdf_hu" hreflang="hu" download aria-label="PDF letöltése">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>PDF
+    </a>
+    <a class="pdf" href="$pdf_en" hreflang="en" download aria-label="Download PDF">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>PDF
+    </a>
+  </header>
+  <main>
+    <img class="portrait" src="assets/portrait.jpg" width="528" height="660" alt="">
     <article lang="hu">
 $hu    </article>
     <article lang="en" hidden>
