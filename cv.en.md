@@ -19,7 +19,7 @@ My path to data analysis took me from plant protection research to mushroom cult
 
 - A mobile-friendly web dashboard built with Python, SQLite and JSON to aggregate sales data, analyse transaction counts and basket values, and explore the results through interactive charts.
 
-## Café Csiga – time tracking web app
+## Café Csiga – time tracking web app   [GitHub](https://github.com/azapeti/csiga-attendance)
 
 - A mobile-friendly progressive web app for clocking in and out, hosted on Linux and accessible via Cloudflare Tunnel.
 

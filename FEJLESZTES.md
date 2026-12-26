@@ -32,7 +32,7 @@ A GitHub webes szerkesztőjében végzett közvetlen forrásmódosítás önmag�
 
 A felső sáv görgetéskor is elérhető. Az **Aa** gomb nyitja a betűméret és a betűtípus beállításait. A hold és a nap gombjával válthatsz sötét és világos mód között. JavaScript nélkül a magyar CV látható. A kiválasztott nyelv a címsorban lévő URL-lel megosztható. A betűméretet, a betűtípust (Serif / Sans) és a témát (Világos / Sötét) a böngésző helyben megjegyzi, ha engedélyezett a helyi tárolás.
 
-A build mindkét nyelvhez külön, szöveges A4-es PDF-et készít a nyomtatási stíluslapból, fehér háttérrel és CMU Serif betűkkel. A weboldal PDF-linkje az aktuális nyelvnek megfelelő fájlt tölti le, a képernyő beállításaitól függetlenül. Külön munkafolyamatban csatolmányként ezekről a címekről tölthető le a legutóbb publikált változat:
+A build mindkét nyelvhez CMU Serif és CMU Sans Serif betűtípussal is készít szöveges A4-es PDF-et. A weboldal PDF-linkje a kiválasztott nyelvet és betűtípust követi. A képernyőn beállított betűméret és téma nem módosítja a PDF-et. A README-k és az alábbi címek a Serif változatra mutatnak; a Sans változathoz a `.pdf` elé illeszd be a `_Sans` utótagot:
 
 - HU: https://azapeti.github.io/cv/Rikk_Peter_CV_HU.pdf
 - EN: https://azapeti.github.io/cv/Peter_Rikk_CV_EN.pdf

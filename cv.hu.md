@@ -19,7 +19,7 @@ A növényvédelmi kutatástól a gombatermesztésen át vezetett az utam az ada
 
 - Python, SQLite, JSON és webes felület: forgalmi adatok összesítése, fizetésszám és kosárérték elemzése, interaktív vizualizáció és mobilbarát megjelenítés.
 
-## Café Csiga – munkaidő-nyilvántartó webalkalmazás
+## Café Csiga – munkaidő-nyilvántartó webalkalmazás   [GitHub](https://github.com/azapeti/csiga-attendance)
 
 - Mobilbarát PWA a munkakezdés és munkavégzés befejezésének rögzítésére; Linux alapú üzemeltetési környezet, Cloudflare Tunnel.
 

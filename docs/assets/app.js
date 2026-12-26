@@ -20,6 +20,8 @@ const controls = document.querySelector('.controls');
 const typography = document.querySelector('.typography');
 const appearance = document.getElementById('appearance');
 const theme = document.getElementById('theme');
+const pdfLinks = document.querySelectorAll('a.pdf');
+for (const link of pdfLinks) link.dataset.serif = link.getAttribute('href');
 const url = new URL(location.href);
 let lang = url.searchParams.get('lang') === 'en' ? 'en' : 'hu';
 const preferences = { size: 'normal', font: 'serif', theme: 'light' };
@@ -49,6 +51,7 @@ function render() {
   const text = labels[lang];
   root.lang = lang;
   Object.assign(root.dataset, preferences);
+  for (const link of pdfLinks) link.href = link.dataset[preferences.font];
   for (const article of document.querySelectorAll('article')) {
     article.hidden = article.lang !== lang;
     if (!article.hidden) document.title = `${article.querySelector('h1').textContent} – ${text.title}`;

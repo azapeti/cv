@@ -10,7 +10,10 @@ from pypdf import PdfWriter
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "docs"
-PDF = {"hu": "Rikk_Peter_CV_HU.pdf", "en": "Peter_Rikk_CV_EN.pdf"}
+PDF = {
+    "hu": {"serif": "Rikk_Peter_CV_HU.pdf", "sans": "Rikk_Peter_CV_HU_Sans.pdf"},
+    "en": {"serif": "Peter_Rikk_CV_EN.pdf", "sans": "Peter_Rikk_CV_EN_Sans.pdf"},
+}
 
 
 def render_cv(lang: str, source: str) -> tuple[str, str]:
@@ -32,17 +35,19 @@ def build_pdfs() -> None:
         browser = playwright.chromium.launch()
         page = browser.new_page(offline=True)
         page.emulate_media(media="print")
-        for lang, filename in PDF.items():
+        for lang, variants in PDF.items():
             page.goto(f"{(DIST / 'index.html').as_uri()}?lang={lang}")
             name = page.locator(f'article[lang="{lang}"]:visible h1').inner_text()
-            page.evaluate("document.fonts.ready")
-            if page.evaluate("[...document.fonts].some(font => font.status === 'error')"):
-                raise RuntimeError(f"{filename}: a betűtípus nem töltődött be.")
-            data = page.pdf(prefer_css_page_size=True, tagged=True)
-            # Replace Chromium's changing creation and modification timestamps.
-            writer = PdfWriter(clone_from=BytesIO(data))
-            writer.metadata = {"/Title": page.title(), "/Author": name}
-            writer.write(DIST / filename)
+            for font, filename in variants.items():
+                page.evaluate("font => document.documentElement.dataset.font = font", font)
+                page.evaluate("document.fonts.ready")
+                if page.evaluate("[...document.fonts].some(font => font.status === 'error')"):
+                    raise RuntimeError(f"{filename}: a betűtípus nem töltődött be.")
+                data = page.pdf(prefer_css_page_size=True, tagged=True)
+                # Replace Chromium's changing creation and modification timestamps.
+                writer = PdfWriter(clone_from=BytesIO(data))
+                writer.metadata = {"/Title": page.title(), "/Author": name}
+                writer.write(DIST / filename)
         browser.close()
 
 
@@ -53,7 +58,9 @@ def main() -> None:
     _, en = render_cv("en", en_md)
     template = Template((ROOT / "template/index.html").read_text(encoding="utf-8"))
     page = template.substitute(
-        name=escape(name), hu=hu, en=en, pdf_hu=PDF["hu"], pdf_en=PDF["en"]
+        name=escape(name), hu=hu, en=en,
+        pdf_hu=PDF["hu"]["serif"], pdf_hu_sans=PDF["hu"]["sans"],
+        pdf_en=PDF["en"]["serif"], pdf_en_sans=PDF["en"]["sans"],
     )
     DIST.mkdir(exist_ok=True)
     (DIST / ".nojekyll").touch()
@@ -63,8 +70,8 @@ def main() -> None:
 
     # GitHub renders Markdown without JavaScript, so each language has its own view.
     site = "https://azapeti.github.io/cv/"
-    hu_nav = f"**HU** / [EN](README.en.md) · [Online önéletrajz]({site}?lang=hu) · [PDF]({site}{PDF['hu']})"
-    en_nav = f"[HU](README.md) / **EN** · [Online CV]({site}?lang=en) · [PDF]({site}{PDF['en']})"
+    hu_nav = f"**HU** / [EN](README.en.md) · [Online önéletrajz]({site}?lang=hu) · [PDF]({site}{PDF['hu']['serif']})"
+    en_nav = f"[HU](README.md) / **EN** · [Online CV]({site}?lang=en) · [PDF]({site}{PDF['en']['serif']})"
     portrait = '<img align="right" src="assets/portrait.jpg" width="112" height="140" alt="">'
     for filename, nav, source in (("README.md", hu_nav, hu_md), ("README.en.md", en_nav, en_md)):
         (ROOT / filename).write_text(
