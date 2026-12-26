@@ -9,7 +9,7 @@ from playwright.sync_api import sync_playwright
 from pypdf import PdfWriter
 
 ROOT = Path(__file__).resolve().parent
-DIST = ROOT / "dist"
+DIST = ROOT / "docs"
 PDF = {"hu": "Rikk_Peter_CV_HU.pdf", "en": "Peter_Rikk_CV_EN.pdf"}
 
 
@@ -56,6 +56,7 @@ def main() -> None:
         name=escape(name), hu=hu, en=en, pdf_hu=PDF["hu"], pdf_en=PDF["en"]
     )
     DIST.mkdir(exist_ok=True)
+    (DIST / ".nojekyll").touch()
     copytree(ROOT / "assets", DIST / "assets", dirs_exist_ok=True)
     (DIST / "index.html").write_text(page, encoding="utf-8", newline="\n")
     build_pdfs()
