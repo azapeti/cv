@@ -86,7 +86,6 @@ for (const event of ['pointerdown', 'focusin']) {
     if (!typography.contains(e.target)) closeSettings();
   });
 }
-matchMedia('(max-width: 45rem)').addEventListener('change', closeSettings);
 
 controls.addEventListener('click', event => {
   const button = event.target.closest('button');

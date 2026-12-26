@@ -12,7 +12,8 @@ Data analysis | Python | SQL | Bash | Machine learning | Data visualisation
 
 - **Phone:&#x20;**+36 30 297 9863
 - **Email:&#x20;**[peter.rikk@gmail.com](mailto:peter.rikk@gmail.com)
-- **LinkedIn:&#x20;**[https://www.linkedin.com/in/peter-rikk-data/](https://www.linkedin.com/in/peter-rikk-data/)    **GitHub:&#x20;**[github.com/azapeti](https://github.com/azapeti)
+- **LinkedIn:&#x20;**[https://www.linkedin.com/in/peter-rikk-data/](https://www.linkedin.com/in/peter-rikk-data/)
+- **GitHub:&#x20;**[github.com/azapeti](https://github.com/azapeti)
 
 My path to data analysis took me from plant protection research to mushroom cultivation. Today I use Python, SQL and Linux to process business data, build dashboards and automate repetitive tasks. I’m looking for a role where I can work on real-world projects and learn from them.
 

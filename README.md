@@ -12,7 +12,8 @@ Adatelemzés | Python | SQL | Bash | Gépi tanulás | Vizualizáció
 
 - **Telefon:&#x20;**+36 30 297 9863
 - **Email:&#x20;**[peter.rikk@gmail.com](mailto:peter.rikk@gmail.com)
-- **LinkedIn:&#x20;**[https://www.linkedin.com/in/peter-rikk-data/](https://www.linkedin.com/in/peter-rikk-data/)    **GitHub:&#x20;**[github.com/azapeti](https://github.com/azapeti)
+- **LinkedIn:&#x20;**[https://www.linkedin.com/in/peter-rikk-data/](https://www.linkedin.com/in/peter-rikk-data/)
+- **GitHub:&#x20;**[github.com/azapeti](https://github.com/azapeti)
 
 A növényvédelmi kutatástól a gombatermesztésen át vezetett az utam az adatokig. Ma Python, SQL és Linux segítségével üzleti adatokat dolgozom fel, dashboardokat építek, és kiváltom a monoton kézi munkát. Olyan helyet keresek, ahol éles projekteken dolgozhatok és sokat tanulhatok.
 
